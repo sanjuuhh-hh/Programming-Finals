@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIFT - Workout Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- AUTH -->
+    <div id="auth" class="auth-container">
+        <h1>L<span>·</span>IFT</h1>
+        <h2 id="authTitle">Sign In</h2>
+
+        <input type="email" id="email" placeholder="Email" autocomplete="email">
+        <input type="password" id="password" placeholder="Password" autocomplete="current-password">
+
+        <p id="error"></p>
+
+        <button id="authBtn" class="accent" onclick="auth()">Sign In</button>
+        <button id="switchBtn" onclick="switchMode()">Create Account</button>
+    </div>
+
+    <!-- APP -->
+    <div id="app" style="display:none;">
+        <header>
+            <div>
+                <h1>L<span>·</span>IFT</h1>
+                <p>Your personal workout tracker</p>
+            </div>
+            <div>
+                <button onclick="toggleDark()">Dark Mode</button>
+                <button onclick="logout()">Sign Out</button>
+            </div>
+        </header>
+
+        <main>
+            <!-- DASHBOARD -->
+            <section class="card">
+                <h2>Dashboard</h2>
+                <div class="stats">
+                    <div class="stat"><span id="total">0</span><small>Workouts</small></div>
+                    <div class="stat"><span id="totalSets">0</span><small>Sets Logged</small></div>
+                    <div class="stat"><span id="totalPlans">0</span><small>Plans</small></div>
+                    <div class="stat"><span id="totalVolume">0</span><small>Total Volume</small></div>
+                </div>
+                <button id="startBtn" class="accent" onclick="openStartModal()">+ Start Workout</button>
+            </section>
+
+            <!-- ACTIVE WORKOUT -->
+            <section id="activeSection" class="card active-card" style="display:none;">
+                <div class="active-top">
+                    <div>
+                        <h2 id="activeName">Workout</h2>
+                        <p class="muted"><span id="timer">00:00</span> · <span id="progress">0/0 sets</span></p>
+                    </div>
+                    <div>
+                        <button class="accent" onclick="finishWorkout()">Finish</button>
+                        <button class="danger" onclick="cancelWorkout()">Cancel</button>
+                    </div>
+                </div>
+
+                <div id="activeExercises" class="card-grid"></div>
+
+                <div class="add-row">
+                    <select id="activeAddSelect"></select>
+                    <button onclick="addExerciseToActive()">+ Add Exercise</button>
+                </div>
+            </section>
+
+            <!-- PLANS -->
+            <section class="card">
+                <div class="section-head">
+                    <h2>Workout Plans</h2>
+                    <button class="accent" onclick="openPlanModal()">+ New Plan</button>
+                </div>
+                <p class="muted hint">Click a card to flip it.</p>
+                <div id="plans" class="card-grid"></div>
+            </section>
+
+            <!-- LIBRARY -->
+            <section class="card">
+                <h2>Exercise Library</h2>
+                <div class="add-row">
+                    <input type="text" id="customExercise" placeholder="Add your own exercise">
+                    <button onclick="addCustomExercise()">Add</button>
+                </div>
+                <div id="library" class="chips"></div>
+            </section>
+
+            <!-- HISTORY -->
+            <section class="card">
+                <h2>Workout History</h2>
+                <p class="muted hint">Click a card to see your sets.</p>
+                <div id="history" class="card-grid"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- START WORKOUT MODAL -->
+    <div id="startModal" class="modal-backdrop">
+        <div class="modal">
+            <h2>Start a Workout</h2>
+            <p class="muted">Pick a plan or start empty.</p>
+            <div id="startList"></div>
+            <div class="modal-actions">
+                <button class="accent" onclick="startWorkout(null)">Empty Workout</button>
+                <button onclick="closeModals()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PLAN EDITOR MODAL -->
+    <div id="planModal" class="modal-backdrop">
+        <div class="modal">
+            <h2 id="planModalTitle">New Plan</h2>
+            <input type="text" id="planName" placeholder="Plan name (e.g. Push Day)">
+
+            <div id="planExercises"></div>
+
+            <div class="add-row">
+                <select id="planAddSelect"></select>
+                <button onclick="addExerciseToPlan()">+ Add</button>
+            </div>
+
+            <p id="planError" class="error"></p>
+
+            <div class="modal-actions">
+                <button class="accent" onclick="savePlan()">Save Plan</button>
+                <button onclick="closeModals()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
